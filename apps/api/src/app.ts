@@ -9,6 +9,7 @@ import { expensesRouter } from "./routes/expenses.js";
 import { documentsRouter } from "./routes/documents.js";
 import { searchRouter } from "./routes/search.js";
 import { dashboardRouter } from "./routes/dashboard.js";
+import { usersRouter } from "./routes/users.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
@@ -23,6 +24,7 @@ export function createApp() {
   app.use("/documents", documentsRouter);
   app.use("/search", searchRouter);
   app.use("/dashboard", dashboardRouter);
+  app.use("/users", usersRouter);
   app.use(errorHandler);
   return app;
 }
