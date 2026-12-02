@@ -15,7 +15,8 @@ const createExpenseSchema = z.object({
 const patchExpenseSchema = createExpenseSchema.partial();
 
 const listQuerySchema = z.object({
-  propertyId: z.string().min(1),
+  propertyId: z.string().min(1).optional(),
+  category: z.string().min(1).optional(),
 });
 
 function serializeExpense<T extends { amount: Prisma.Decimal }>(expense: T) {
@@ -35,8 +36,14 @@ expensesRouter.get("/", async (req, res, next) => {
     if (!parsed.success) {
       return res.status(400).json({ error: "Invalid request" });
     }
+    const { propertyId, category } = parsed.data;
     const expenses = await prisma.expense.findMany({
-      where: { propertyId: parsed.data.propertyId },
+      where: {
+        ...(propertyId ? { propertyId } : {}),
+        ...(category
+          ? { category: { contains: category } }
+          : {}),
+      },
       orderBy: { spentAt: "desc" },
     });
     res.json(expenses.map(serializeExpense));

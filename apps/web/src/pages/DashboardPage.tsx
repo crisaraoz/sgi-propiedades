@@ -68,7 +68,7 @@ function formatDate(iso: string): string {
 function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded-lg bg-white/10 ${className}`}
+      className={`animate-pulse rounded-lg bg-[var(--color-accent-soft)] ${className}`}
       aria-hidden
     />
   );
@@ -163,7 +163,7 @@ export function DashboardPage() {
     return (
       <motion.div
         role="alert"
-        className="rounded-xl border border-red-400/30 bg-red-950/30 px-5 py-4 text-red-200"
+        className="rounded-xl border border-[color-mix(in_srgb,var(--color-danger)_35%,transparent)] bg-[var(--color-danger-soft)] px-5 py-4 text-[var(--color-danger)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
@@ -203,26 +203,26 @@ export function DashboardPage() {
         transition={{ duration: 0.4 }}
       >
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-white">
-            Resumen
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
+            Resumen Ejecutivo del Patrimonio
           </h1>
-          <p className="mt-1 text-slate-400 capitalize">
+          <p className="mt-1 text-[var(--color-muted)] capitalize">
             {formatMonthLabel(data.month)}
             {collectionRate != null ? (
-              <span className="text-slate-500">
+              <span className="text-[var(--color-muted)]">
                 {" "}
                 · {collectionRate}% del esperado cobrado
               </span>
             ) : null}
           </p>
         </div>
-        <label className="flex flex-col gap-1 text-sm text-slate-400">
+        <label className="flex flex-col gap-1 text-sm text-[var(--color-muted)]">
           Período
           <input
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25"
+            className="rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25"
           />
         </label>
       </motion.header>
@@ -231,15 +231,15 @@ export function DashboardPage() {
         {kpis.map((kpi, i) => (
           <motion.div
             key={kpi.label}
-            className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5 shadow-lg shadow-black/10 backdrop-blur-sm"
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-panel "
             {...cardMotion}
             transition={{ duration: 0.4, delay: 0.05 * i }}
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm text-slate-400">{kpi.label}</p>
+              <p className="text-sm text-[var(--color-muted)]">{kpi.label}</p>
               <kpi.icon className="h-4 w-4 text-[var(--color-accent)]" />
             </div>
-            <p className="mt-3 font-serif text-2xl font-semibold text-white">
+            <p className="mt-3 font-serif text-2xl font-semibold text-[var(--color-text)]">
               {kpi.value}
             </p>
           </motion.div>
@@ -248,70 +248,79 @@ export function DashboardPage() {
 
       <section className="grid gap-6 lg:grid-cols-2">
         <motion.article
-          className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5 backdrop-blur-sm"
+          className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-panel"
           {...cardMotion}
           transition={{ duration: 0.45, delay: 0.15 }}
         >
-          <header className="mb-4 flex items-center gap-2">
-            <AlertCircle className="h-5 w-5 text-amber-400/90" />
-            <h2 className="font-medium text-white">Pendientes de cobro</h2>
+          <header className="mb-0 flex items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-danger-soft)] px-5 py-4">
+            <AlertCircle className="h-5 w-5 text-[var(--color-danger)]" />
+            <h2 className="font-medium text-[var(--color-text)]">
+              Pendientes de cobro
+            </h2>
+            {data.pending.length > 0 ? (
+              <span className="ml-auto inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--color-danger)] px-2 text-xs font-semibold text-white">
+                {data.pending.length}
+              </span>
+            ) : null}
           </header>
-          {data.pending.length === 0 ? (
-            <p className="text-sm text-slate-500">
-              No hay alquileres sin pago en este período.
-            </p>
-          ) : (
-            <ul className="divide-y divide-white/5">
-              {data.pending.map((item) => (
-                <li
-                  key={item.leaseId}
-                  className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                >
-                  <div>
-                    <p className="font-medium text-slate-200">
-                      {item.propertyName}
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      {formatMoney(item.monthlyAmount)} · {item.period}
-                    </p>
-                  </div>
-                  <Link
-                    to={`/payments?leaseId=${encodeURIComponent(item.leaseId)}&period=${encodeURIComponent(item.period)}`}
-                    className="shrink-0 rounded-lg bg-[var(--color-accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
+          <div className="p-5">
+            {data.pending.length === 0 ? (
+              <p className="text-sm text-[var(--color-muted)]">
+                No hay alquileres sin pago en este período.
+              </p>
+            ) : (
+              <ul className="divide-y divide-[var(--color-border)]">
+                {data.pending.map((item) => (
+                  <li
+                    key={item.leaseId}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
-                    Registrar pago
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+                    <div>
+                      <p className="font-medium text-[var(--color-text)]">
+                        {item.propertyName}
+                      </p>
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {formatMoney(item.monthlyAmount)} · {item.period}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/payments?leaseId=${encodeURIComponent(item.leaseId)}&period=${encodeURIComponent(item.period)}`}
+                      className="ui-btn-success shrink-0 text-xs"
+                    >
+                      Registrar pago
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </motion.article>
 
         <motion.article
-          className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5 backdrop-blur-sm"
+          className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 "
           {...cardMotion}
           transition={{ duration: 0.45, delay: 0.2 }}
         >
           <header className="mb-4 flex items-center gap-2">
             <CalendarClock className="h-5 w-5 text-[var(--color-accent)]" />
-            <h2 className="font-medium text-white">Próximos vencimientos</h2>
+            <h2 className="font-medium text-[var(--color-text)]">Próximos vencimientos</h2>
           </header>
           {data.upcomingLeaseEnds.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[var(--color-muted)]">
               No hay contratos que venzan en los próximos 90 días.
             </p>
           ) : (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-[var(--color-border)]">
               {data.upcomingLeaseEnds.map((item) => (
                 <li key={item.leaseId} className="py-3 first:pt-0 last:pb-0">
                   <Link
                     to={`/properties/${item.propertyId}`}
-                    className="block rounded-lg transition hover:bg-white/5"
+                    className="block rounded-lg transition hover:bg-[var(--color-surface-soft)]"
                   >
-                    <p className="font-medium text-slate-200">
+                    <p className="font-medium text-[var(--color-text)]">
                       {item.propertyName}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[var(--color-muted)]">
                       Vence {formatDate(item.endDate)} ·{" "}
                       {formatMoney(item.monthlyAmount)}/mes
                     </p>

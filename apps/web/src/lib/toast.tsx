@@ -80,13 +80,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               {item.kind === "success" ? (
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
               ) : (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-danger)]" />
               )}
               <p className="flex-1 leading-snug">{item.message}</p>
               <button
                 type="button"
                 onClick={() => dismiss(item.id)}
-                className="rounded-md p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="rounded-md p-1 text-[var(--color-muted)] transition hover:bg-[var(--color-accent-soft)] hover:text-white"
                 aria-label="Cerrar"
               >
                 <X className="h-3.5 w-3.5" />

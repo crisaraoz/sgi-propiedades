@@ -39,7 +39,7 @@ const tabLabels: Record<TabId, string> = {
 };
 
 const inputCls =
-  "w-full rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
+  "w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
 
 type PropertyDetail = {
   id: string;
@@ -432,7 +432,7 @@ export function PropertyDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex justify-center py-20 text-slate-400">
+      <div className="flex justify-center py-20 text-[var(--color-muted)]">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );
@@ -459,15 +459,15 @@ export function PropertyDetailPage() {
         <div>
           <Link
             to="/properties"
-            className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 transition hover:text-slate-300"
+            className="mb-2 inline-flex items-center gap-1 text-sm text-[var(--color-muted)] transition hover:text-[var(--color-muted)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Propiedades
           </Link>
-          <h1 className="font-serif text-3xl font-semibold text-white">
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
             {property.name}
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
             {property.address}, {property.locality} ·{" "}
             {propertyTypeLabels[property.type] ?? property.type}
           </p>
@@ -476,7 +476,7 @@ export function PropertyDetailPage() {
           <button
             type="button"
             onClick={() => void deleteProperty()}
-            className="inline-flex items-center gap-2 rounded-lg border border-red-400/30 px-3 py-2 text-sm text-red-300 transition hover:bg-red-950/30"
+            className="inline-flex items-center gap-2 rounded-lg border border-red-400/30 px-3 py-2 text-sm text-[var(--color-danger)] transition hover:bg-red-950/30"
           >
             <Trash2 className="h-4 w-4" />
             Dar de baja
@@ -484,7 +484,7 @@ export function PropertyDetailPage() {
         ) : null}
       </header>
 
-      <nav className="flex flex-wrap gap-2 border-b border-white/10 pb-1">
+      <nav className="flex flex-wrap gap-2 border-b border-[var(--color-border)] pb-1">
         {TABS.map((t) => (
           <button
             key={t}
@@ -493,8 +493,8 @@ export function PropertyDetailPage() {
             className={[
               "rounded-t-lg px-4 py-2 text-sm font-medium transition",
               tab === t
-                ? "bg-white/10 text-white"
-                : "text-slate-500 hover:text-slate-200",
+                ? "bg-[var(--color-accent-soft)] text-white"
+                : "text-[var(--color-muted)] hover:text-[var(--color-text)]",
             ].join(" ")}
           >
             {tabLabels[t]}
@@ -524,9 +524,9 @@ export function PropertyDetailPage() {
           {tab === "datos" ? (
             <form
               onSubmit={saveProperty}
-              className="max-w-2xl space-y-4 rounded-xl border border-white/10 bg-[var(--color-surface)] p-6"
+              className="max-w-2xl space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
             >
-              <label className="block text-sm text-slate-400">
+              <label className="block text-sm text-[var(--color-muted)]">
                 Nombre
                 <input
                   required
@@ -538,7 +538,7 @@ export function PropertyDetailPage() {
                 />
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Tipo
                   <select
                     className={`${inputCls} mt-1`}
@@ -554,7 +554,7 @@ export function PropertyDetailPage() {
                     ))}
                   </select>
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Estado
                   <select
                     className={`${inputCls} mt-1`}
@@ -571,7 +571,7 @@ export function PropertyDetailPage() {
                   </select>
                 </label>
               </div>
-              <label className="block text-sm text-slate-400">
+              <label className="block text-sm text-[var(--color-muted)]">
                 Dirección
                 <input
                   required
@@ -583,7 +583,7 @@ export function PropertyDetailPage() {
                 />
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Localidad
                   <input
                     required
@@ -594,7 +594,7 @@ export function PropertyDetailPage() {
                     }
                   />
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Provincia
                   <input
                     required
@@ -606,7 +606,7 @@ export function PropertyDetailPage() {
                   />
                 </label>
               </div>
-              <label className="block text-sm text-slate-400">
+              <label className="block text-sm text-[var(--color-muted)]">
                 Notas
                 <textarea
                   rows={4}
@@ -634,27 +634,27 @@ export function PropertyDetailPage() {
 
           {tab === "contrato" ? (
             <div className="grid gap-6 lg:grid-cols-2">
-              <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-                <h2 className="font-medium text-white">Contratos</h2>
+              <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <h2 className="font-medium text-[var(--color-text)]">Contratos</h2>
                 {leases.length === 0 ? (
-                  <p className="mt-3 text-sm text-slate-500">
+                  <p className="mt-3 text-sm text-[var(--color-muted)]">
                     Sin contratos registrados.
                   </p>
                 ) : (
-                  <ul className="mt-3 divide-y divide-white/5">
+                  <ul className="mt-3 divide-y divide-[var(--color-border)]">
                     {leases.map((l) => (
                       <li key={l.id} className="py-3 first:pt-0">
-                        <p className="font-medium text-slate-200">
+                        <p className="font-medium text-[var(--color-text)]">
                           {leaseKindLabels[l.kind] ?? l.kind} ·{" "}
                           {leaseStatusLabels[l.status] ?? l.status}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--color-muted)]">
                           {formatDate(l.startDate)}
                           {l.endDate ? ` – ${formatDate(l.endDate)}` : ""} ·{" "}
                           {formatMoney(l.monthlyAmount)}/mes
                         </p>
                         {l.occupants.length > 0 ? (
-                          <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                          <ul className="mt-2 space-y-1 text-xs text-[var(--color-muted)]">
                             {l.occupants.map((o) => (
                               <li key={o.occupant.id}>
                                 {o.occupant.fullName}
@@ -673,10 +673,10 @@ export function PropertyDetailPage() {
               <div className="space-y-6">
                 <form
                   onSubmit={createLease}
-                  className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+                  className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
                 >
-                  <h2 className="font-medium text-white">Nuevo contrato</h2>
-                  <label className="block text-sm text-slate-400">
+                  <h2 className="font-medium text-[var(--color-text)]">Nuevo contrato</h2>
+                  <label className="block text-sm text-[var(--color-muted)]">
                     Tipo
                     <select
                       className={`${inputCls} mt-1`}
@@ -693,7 +693,7 @@ export function PropertyDetailPage() {
                     </select>
                   </label>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Inicio
                       <input
                         type="date"
@@ -708,7 +708,7 @@ export function PropertyDetailPage() {
                         }
                       />
                     </label>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Fin (opcional)
                       <input
                         type="date"
@@ -724,7 +724,7 @@ export function PropertyDetailPage() {
                     </label>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Monto mensual
                       <input
                         type="number"
@@ -740,7 +740,7 @@ export function PropertyDetailPage() {
                         }
                       />
                     </label>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Día de vencimiento
                       <input
                         type="number"
@@ -767,10 +767,10 @@ export function PropertyDetailPage() {
                 {leases.length > 0 ? (
                   <form
                     onSubmit={addOccupant}
-                    className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+                    className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
                   >
-                    <h2 className="font-medium text-white">Agregar ocupante</h2>
-                    <label className="block text-sm text-slate-400">
+                    <h2 className="font-medium text-[var(--color-text)]">Agregar ocupante</h2>
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Contrato
                       <select
                         className={`${inputCls} mt-1`}
@@ -804,7 +804,7 @@ export function PropertyDetailPage() {
                     />
                     <button
                       type="submit"
-                      className="rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-200 hover:bg-white/5"
+                      className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-soft)]"
                     >
                       Agregar
                     </button>
@@ -816,21 +816,21 @@ export function PropertyDetailPage() {
 
           {tab === "pagos" ? (
             <div className="grid gap-6 lg:grid-cols-2">
-              <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-                <h2 className="font-medium text-white">Historial</h2>
+              <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <h2 className="font-medium text-[var(--color-text)]">Historial</h2>
                 {payments.length === 0 ? (
-                  <p className="mt-3 text-sm text-slate-500">Sin pagos.</p>
+                  <p className="mt-3 text-sm text-[var(--color-muted)]">Sin pagos.</p>
                 ) : (
-                  <ul className="mt-3 divide-y divide-white/5">
+                  <ul className="mt-3 divide-y divide-[var(--color-border)]">
                     {payments.map((p) => (
                       <li key={p.id} className="py-3 text-sm">
-                        <p className="text-slate-200">
+                        <p className="text-[var(--color-text)]">
                           {p.period} · {formatMoney(p.baseAmount)}
                           {Number(p.penaltyAmount) > 0
                             ? ` (+${formatMoney(p.penaltyAmount)})`
                             : ""}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--color-muted)]">
                           {formatDate(p.paidAt)}
                           {p.method ? ` · ${p.method}` : ""}
                         </p>
@@ -841,16 +841,16 @@ export function PropertyDetailPage() {
               </section>
               <form
                 onSubmit={createPayment}
-                className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+                className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
               >
-                <h2 className="font-medium text-white">Registrar pago</h2>
+                <h2 className="font-medium text-[var(--color-text)]">Registrar pago</h2>
                 {leases.length === 0 ? (
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-[var(--color-muted)]">
                     Creá un contrato antes de registrar pagos.
                   </p>
                 ) : (
                   <>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Contrato
                       <select
                         required
@@ -871,7 +871,7 @@ export function PropertyDetailPage() {
                         ))}
                       </select>
                     </label>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Período (AAAA-MM)
                       <input
                         required
@@ -886,7 +886,7 @@ export function PropertyDetailPage() {
                         }
                       />
                     </label>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Fecha de pago
                       <input
                         type="date"
@@ -901,7 +901,7 @@ export function PropertyDetailPage() {
                         }
                       />
                     </label>
-                    <label className="block text-sm text-slate-400">
+                    <label className="block text-sm text-[var(--color-muted)]">
                       Monto
                       <input
                         type="number"
@@ -932,18 +932,18 @@ export function PropertyDetailPage() {
 
           {tab === "gastos" ? (
             <div className="grid gap-6 lg:grid-cols-2">
-              <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-                <h2 className="font-medium text-white">Gastos</h2>
+              <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <h2 className="font-medium text-[var(--color-text)]">Gastos</h2>
                 {expenses.length === 0 ? (
-                  <p className="mt-3 text-sm text-slate-500">Sin gastos.</p>
+                  <p className="mt-3 text-sm text-[var(--color-muted)]">Sin gastos.</p>
                 ) : (
-                  <ul className="mt-3 divide-y divide-white/5">
+                  <ul className="mt-3 divide-y divide-[var(--color-border)]">
                     {expenses.map((ex) => (
                       <li key={ex.id} className="py-3 text-sm">
-                        <p className="text-slate-200">
+                        <p className="text-[var(--color-text)]">
                           {ex.category} · {formatMoney(ex.amount)}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-[var(--color-muted)]">
                           {formatDate(ex.spentAt)}
                         </p>
                       </li>
@@ -953,9 +953,9 @@ export function PropertyDetailPage() {
               </section>
               <form
                 onSubmit={createExpense}
-                className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+                className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
               >
-                <h2 className="font-medium text-white">Nuevo gasto</h2>
+                <h2 className="font-medium text-[var(--color-text)]">Nuevo gasto</h2>
                 <input
                   type="date"
                   required
@@ -1009,9 +1009,9 @@ export function PropertyDetailPage() {
             <div className="space-y-6">
               <form
                 onSubmit={uploadDocument}
-                className="flex flex-wrap items-end gap-4 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+                className="flex flex-wrap items-end gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
               >
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Categoría
                   <select
                     className={`${inputCls} mt-1 min-w-[140px]`}
@@ -1025,14 +1025,14 @@ export function PropertyDetailPage() {
                     ))}
                   </select>
                 </label>
-                <label className="block flex-1 text-sm text-slate-400">
+                <label className="block flex-1 text-sm text-[var(--color-muted)]">
                   Archivo (imagen o PDF, máx. 10 MB)
                   <input
                     name="file"
                     type="file"
                     accept="image/jpeg,image/png,image/webp,application/pdf"
                     required
-                    className="mt-1 block w-full text-sm text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-sm file:text-white"
+                    className="mt-1 block w-full text-sm text-[var(--color-muted)] file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--color-accent-soft)] file:px-3 file:py-2 file:text-sm file:text-[var(--color-text)]"
                   />
                 </label>
                 <button
@@ -1049,18 +1049,18 @@ export function PropertyDetailPage() {
                 </button>
               </form>
               {documents.length === 0 ? (
-                <p className="text-sm text-slate-500">Sin documentos.</p>
+                <p className="text-sm text-[var(--color-muted)]">Sin documentos.</p>
               ) : (
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {documents.map((doc) => (
                     <li
                       key={doc.id}
-                      className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-4"
+                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
                     >
-                      <p className="truncate text-sm font-medium text-white">
+                      <p className="truncate text-sm font-medium text-[var(--color-text)]">
                         {doc.originalName}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--color-muted)]">
                         {documentCategoryLabels[doc.category] ?? doc.category} ·{" "}
                         {formatDate(doc.createdAt)}
                       </p>
@@ -1074,7 +1074,7 @@ export function PropertyDetailPage() {
                       <button
                         type="button"
                         onClick={() => void removeDocument(doc.id)}
-                        className="mt-3 text-xs text-red-300 hover:underline"
+                        className="mt-3 text-xs text-[var(--color-danger)] hover:underline"
                       >
                         Eliminar
                       </button>

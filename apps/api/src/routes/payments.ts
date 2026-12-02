@@ -3,6 +3,7 @@ import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
+import { issueReceiptForPayment } from "../lib/receipts.js";
 
 const periodSchema = z.string().regex(/^\d{4}-\d{2}$/);
 
@@ -14,6 +15,7 @@ const createPaymentSchema = z.object({
   penaltyAmount: z.coerce.number().nonnegative().optional(),
   method: z.string().optional(),
   notes: z.string().optional(),
+  emitReceipt: z.boolean().optional(),
 });
 
 const patchPaymentSchema = createPaymentSchema
@@ -47,9 +49,6 @@ paymentsRouter.get("/", async (req, res, next) => {
       return res.status(400).json({ error: "Invalid request" });
     }
     const { propertyId, leaseId } = parsed.data;
-    if (!propertyId && !leaseId) {
-      return res.status(400).json({ error: "Invalid request" });
-    }
 
     const payments = await prisma.payment.findMany({
       where: {
@@ -90,7 +89,7 @@ paymentsRouter.post("/", async (req, res, next) => {
       return res.status(409).json({ error: "Conflict" });
     }
 
-    const { penaltyAmount, ...rest } = parsed.data;
+    const { penaltyAmount, emitReceipt, ...rest } = parsed.data;
     const payment = await prisma.payment.create({
       data: {
         ...rest,
@@ -98,8 +97,27 @@ paymentsRouter.post("/", async (req, res, next) => {
         createdById: req.user!.id,
         ...(penaltyAmount !== undefined ? { penaltyAmount } : {}),
       },
+      include: { receipt: true },
     });
-    res.status(201).json(serializePayment(payment));
+
+    let receipt = payment.receipt;
+    if (emitReceipt) {
+      const issued = await issueReceiptForPayment(payment.id, req.user!.id);
+      if ("receipt" in issued && issued.receipt) {
+        receipt = issued.receipt;
+      }
+    }
+
+    res.status(201).json({
+      ...serializePayment(payment),
+      receipt: receipt
+        ? {
+            id: receipt.id,
+            number: receipt.number,
+            issuedAt: receipt.issuedAt.toISOString(),
+          }
+        : null,
+    });
   } catch (err) {
     next(err);
   }

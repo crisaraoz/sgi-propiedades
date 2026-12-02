@@ -57,6 +57,7 @@ model User {
   payments     Payment[] @relation("PaymentCreator")
   expenses     Expense[] @relation("ExpenseCreator")
   documents    Document[] @relation("DocumentUploader")
+  receipts     Receipt[] @relation("ReceiptIssuer")
 }
 
 model Property {
@@ -133,8 +134,25 @@ model Payment {
   lease         Lease    @relation(fields: [leaseId], references: [id])
   property      Property @relation(fields: [propertyId], references: [id])
   createdBy     User?    @relation("PaymentCreator", fields: [createdById], references: [id])
+  receipt       Receipt?
 
   @@unique([leaseId, period])
+}
+
+model Receipt {
+  id          String   @id @default(cuid())
+  number      String   @unique
+  paymentId   String   @unique
+  payment     Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  issuedAt    DateTime @default(now())
+  issuedById  String?
+  issuedBy    User?    @relation("ReceiptIssuer", fields: [issuedById], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model ReceiptSequence {
+  id    Int @id @default(1)
+  next  Int @default(1)
 }
 
 model Expense {

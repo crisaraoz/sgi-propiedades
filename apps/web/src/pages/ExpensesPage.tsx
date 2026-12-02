@@ -29,7 +29,7 @@ const cardMotion = {
 };
 
 const inputCls =
-  "rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
+  "rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
 
 export function ExpensesPage() {
   const [properties, setProperties] = useState<PropertyRecord[]>([]);
@@ -42,6 +42,7 @@ export function ExpensesPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [formOk, setFormOk] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [formPropertyId, setFormPropertyId] = useState("");
 
   const [expenseForm, setExpenseForm] = useState({
     spentAt: formatDateInput(new Date().toISOString()),
@@ -78,16 +79,13 @@ export function ExpensesPage() {
   }, []);
 
   const loadExpenses = useCallback(async () => {
-    if (!propertyId) {
-      setExpenses([]);
-      return;
-    }
     setLoadingExpenses(true);
     setError(null);
     try {
-      const res = await apiFetch(
-        `/expenses?propertyId=${encodeURIComponent(propertyId)}`,
-      );
+      const params = new URLSearchParams();
+      if (propertyId) params.set("propertyId", propertyId);
+      const qs = params.toString();
+      const res = await apiFetch(qs ? `/expenses?${qs}` : "/expenses");
       if (!res.ok) {
         setExpenses([]);
         setError("No se pudieron cargar los gastos");
@@ -126,9 +124,14 @@ export function ExpensesPage() {
     return expenses.filter((ex) => ex.category.toLowerCase().includes(c));
   }, [expenses, categoryFilter]);
 
+  useEffect(() => {
+    if (propertyId) setFormPropertyId(propertyId);
+  }, [propertyId]);
+
   const createExpense = async (e: FormEvent) => {
     e.preventDefault();
-    if (!propertyId) {
+    const targetPropertyId = formPropertyId || propertyId;
+    if (!targetPropertyId) {
       setFormError("Seleccioná una propiedad");
       return;
     }
@@ -137,7 +140,7 @@ export function ExpensesPage() {
     const res = await apiFetch("/expenses", {
       method: "POST",
       body: JSON.stringify({
-        propertyId,
+        propertyId: targetPropertyId,
         spentAt: expenseForm.spentAt,
         category: expenseForm.category.trim(),
         amount: Number(expenseForm.amount),
@@ -166,18 +169,17 @@ export function ExpensesPage() {
         transition={{ duration: 0.4 }}
       >
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-white">
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
             Gastos
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Gastos por propiedad y categoría
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
+            Todos los gastos; filtrá por propiedad o categoría si querés
           </p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          disabled={!propertyId}
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <Plus className="h-4 w-4" />
           {showForm ? "Ocultar formulario" : "Registrar gasto"}
@@ -185,7 +187,7 @@ export function ExpensesPage() {
       </motion.header>
 
       <div className="flex flex-wrap items-end gap-3">
-        <label className="block min-w-[200px] flex-1 text-sm text-slate-400">
+        <label className="block min-w-[200px] flex-1 text-sm text-[var(--color-muted)]">
           Propiedad
           <select
             className={`${inputCls} mt-1 w-full`}
@@ -193,7 +195,7 @@ export function ExpensesPage() {
             onChange={(e) => setPropertyId(e.target.value)}
             disabled={loadingProps}
           >
-            <option value="">Seleccioná una propiedad</option>
+            <option value="">Todas las propiedades</option>
             {properties.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -201,7 +203,7 @@ export function ExpensesPage() {
             ))}
           </select>
         </label>
-        <label className="block min-w-[160px] flex-1 text-sm text-slate-400">
+        <label className="block min-w-[160px] flex-1 text-sm text-[var(--color-muted)]">
           Categoría
           <input
             list="expense-categories"
@@ -218,17 +220,33 @@ export function ExpensesPage() {
         </label>
       </div>
 
-      {showForm && propertyId ? (
+      {showForm ? (
         <motion.form
           onSubmit={createExpense}
-          className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+          className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
           {...cardMotion}
           transition={{ duration: 0.35 }}
         >
-          <h2 className="flex items-center gap-2 font-medium text-white">
+          <h2 className="flex items-center gap-2 font-medium text-[var(--color-text)]">
             <Receipt className="h-4 w-4 text-[var(--color-accent)]" />
-            Nuevo gasto · {propertyNameById.get(propertyId)}
+            Nuevo gasto
           </h2>
+          <label className="block text-sm text-[var(--color-muted)]">
+            Propiedad
+            <select
+              required
+              className={`${inputCls} mt-1 w-full`}
+              value={formPropertyId}
+              onChange={(e) => setFormPropertyId(e.target.value)}
+            >
+              <option value="">Seleccioná una propiedad</option>
+              {properties.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </label>
           {formError ? (
             <p className="rounded-lg border border-red-400/30 bg-red-950/30 px-3 py-2 text-sm text-red-200">
               {formError}
@@ -240,7 +258,7 @@ export function ExpensesPage() {
             </p>
           ) : null}
           <motion.div className="grid gap-3 sm:grid-cols-2" {...cardMotion}>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Fecha
               <input
                 type="date"
@@ -252,7 +270,7 @@ export function ExpensesPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Categoría
               <input
                 required
@@ -269,7 +287,7 @@ export function ExpensesPage() {
                 ))}
               </datalist>
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Monto
               <input
                 type="number"
@@ -283,7 +301,7 @@ export function ExpensesPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400 sm:col-span-2">
+            <label className="block text-sm text-[var(--color-muted)] sm:col-span-2">
               Notas (opcional)
               <textarea
                 rows={2}
@@ -304,46 +322,48 @@ export function ExpensesPage() {
         </motion.form>
       ) : null}
 
-      <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-        <h2 className="font-medium text-white">Listado</h2>
-        {loadingProps || (propertyId && loadingExpenses) ? (
-          <div className="flex justify-center py-12 text-slate-400">
+      <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <h2 className="font-medium text-[var(--color-text)]">
+          Listado{" "}
+          <span className="text-sm font-normal text-[var(--color-muted)]">
+            ({filteredExpenses.length})
+          </span>
+        </h2>
+        {loadingProps || loadingExpenses ? (
+          <div className="flex justify-center py-12 text-[var(--color-muted)]">
             <Loader2 className="h-8 w-8 animate-spin" />
           </div>
-        ) : !propertyId ? (
-          <p className="mt-3 text-sm text-slate-500">
-            Seleccioná una propiedad para ver y registrar gastos.
-          </p>
         ) : error ? (
-          <p className="mt-3 rounded-lg border border-red-400/30 bg-red-950/30 px-3 py-2 text-sm text-red-200">
+          <p className="mt-3 rounded-lg border border-[color-mix(in_srgb,var(--color-danger)_35%,transparent)] bg-[var(--color-danger-soft)] px-3 py-2 text-sm text-[var(--color-danger)]">
             {error}
           </p>
         ) : filteredExpenses.length === 0 ? (
           <EmptyState
             icon={Receipt}
             title={
-              categoryFilter.trim()
-                ? "Sin gastos en esa categoría"
+              categoryFilter.trim() || propertyId
+                ? "Sin gastos con esos filtros"
                 : "Sin gastos registrados"
             }
             description={
-              categoryFilter.trim()
-                ? "Probá otra categoría o registrá un nuevo gasto."
-                : "Sumá mantenimiento, servicios u otros costos de la propiedad."
+              categoryFilter.trim() || propertyId
+                ? "Probá otra categoría/propiedad o registrá un nuevo gasto."
+                : "Sumá mantenimiento, servicios u otros costos."
             }
           />
         ) : (
-          <ul className="mt-3 divide-y divide-white/5">
+          <ul className="mt-3 divide-y divide-[var(--color-border)]">
             {filteredExpenses.map((ex) => (
               <li
                 key={ex.id}
                 className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
               >
                 <div>
-                  <p className="text-slate-200">
+                  <p className="text-[var(--color-text)]">
                     {ex.category} · {formatMoney(ex.amount)}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--color-muted)]">
+                    {propertyNameById.get(ex.propertyId) ?? "Propiedad"} ·{" "}
                     {formatDate(ex.spentAt)}
                     {ex.notes ? ` · ${ex.notes}` : ""}
                   </p>

@@ -5,5 +5,7 @@ apps/api/uploads/*
 !apps/api/uploads/.gitkeep
 apps/api/prisma/*.db
 apps/api/prisma/*.db-journal
+apps/api/*.db
+apps/api/*.db-journal
 coverage
 .superpowers/

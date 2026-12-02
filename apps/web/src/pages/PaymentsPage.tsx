@@ -38,7 +38,7 @@ const cardMotion = {
 };
 
 const inputCls =
-  "rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
+  "rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
 
 function currentMonthPeriod(): string {
   const d = new Date();
@@ -123,28 +123,33 @@ export function PaymentsPage() {
   }, [urlLeaseId]);
 
   const loadPaymentsData = useCallback(async () => {
-    if (!propertyId) {
-      setLeases([]);
-      setPayments([]);
-      return;
-    }
     setLoadingData(true);
     setError(null);
     try {
-      const [leaseRes, payRes] = await Promise.all([
-        apiFetch(`/leases?propertyId=${encodeURIComponent(propertyId)}`),
-        apiFetch(`/payments?propertyId=${encodeURIComponent(propertyId)}`),
-      ]);
-      if (leaseRes.ok) {
-        setLeases((await leaseRes.json()) as Lease[]);
-      } else {
-        setLeases([]);
+      const payUrl = propertyId
+        ? `/payments?propertyId=${encodeURIComponent(propertyId)}`
+        : "/payments";
+      const requests: Promise<Response>[] = [apiFetch(payUrl)];
+      if (propertyId) {
+        requests.push(
+          apiFetch(`/leases?propertyId=${encodeURIComponent(propertyId)}`),
+        );
       }
+      const [payRes, leaseRes] = await Promise.all(requests);
       if (payRes.ok) {
         setPayments((await payRes.json()) as Payment[]);
       } else {
         setPayments([]);
         setError("No se pudieron cargar los pagos");
+      }
+      if (propertyId && leaseRes) {
+        if (leaseRes.ok) {
+          setLeases((await leaseRes.json()) as Lease[]);
+        } else {
+          setLeases([]);
+        }
+      } else {
+        setLeases([]);
       }
     } catch {
       setPayments([]);
@@ -224,11 +229,11 @@ export function PaymentsPage() {
         transition={{ duration: 0.4 }}
       >
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-white">
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
             Pagos
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Registro y consulta por propiedad y período
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
+            Todos los pagos; filtrá por propiedad o período si querés
           </p>
         </div>
         <button
@@ -242,7 +247,7 @@ export function PaymentsPage() {
       </motion.header>
 
       <div className="flex flex-wrap items-end gap-3">
-        <label className="block min-w-[200px] flex-1 text-sm text-slate-400">
+        <label className="block min-w-[200px] flex-1 text-sm text-[var(--color-muted)]">
           Propiedad
           <select
             className={`${inputCls} mt-1 w-full`}
@@ -250,7 +255,7 @@ export function PaymentsPage() {
             onChange={(e) => setPropertyId(e.target.value)}
             disabled={loadingProps}
           >
-            <option value="">Todas (seleccioná para listar)</option>
+            <option value="">Todas las propiedades</option>
             {properties.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -258,7 +263,7 @@ export function PaymentsPage() {
             ))}
           </select>
         </label>
-        <label className="block min-w-[160px] text-sm text-slate-400">
+        <label className="block min-w-[160px] text-sm text-[var(--color-muted)]">
           Período (AAAA-MM)
           <input
             pattern="\d{4}-\d{2}"
@@ -273,11 +278,11 @@ export function PaymentsPage() {
       {showForm ? (
         <motion.form
           onSubmit={createPayment}
-          className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+          className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
           {...cardMotion}
           transition={{ duration: 0.35 }}
         >
-          <h2 className="flex items-center gap-2 font-medium text-white">
+          <h2 className="flex items-center gap-2 font-medium text-[var(--color-text)]">
             <CreditCard className="h-4 w-4 text-[var(--color-accent)]" />
             Nuevo pago
           </h2>
@@ -292,11 +297,11 @@ export function PaymentsPage() {
             </p>
           ) : null}
           {!propertyId ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[var(--color-muted)]">
               Elegí una propiedad en los filtros para cargar los contratos.
             </p>
           ) : leases.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-[var(--color-muted)]">
               Esta propiedad no tiene contratos.{" "}
               <Link
                 to={`/properties/${propertyId}?tab=contrato`}
@@ -307,7 +312,7 @@ export function PaymentsPage() {
             </p>
           ) : (
             <>
-              <label className="block text-sm text-slate-400">
+              <label className="block text-sm text-[var(--color-muted)]">
                 Contrato
                 <select
                   required
@@ -332,7 +337,7 @@ export function PaymentsPage() {
                 </select>
               </label>
               <motion.div className="grid gap-3 sm:grid-cols-2" {...cardMotion}>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Período (AAAA-MM)
                   <input
                     required
@@ -344,7 +349,7 @@ export function PaymentsPage() {
                     }
                   />
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Fecha de pago
                   <input
                     type="date"
@@ -356,7 +361,7 @@ export function PaymentsPage() {
                     }
                   />
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Monto
                   <input
                     type="number"
@@ -373,7 +378,7 @@ export function PaymentsPage() {
                     }
                   />
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Medio (opcional)
                   <input
                     className={`${inputCls} mt-1 w-full`}
@@ -395,49 +400,50 @@ export function PaymentsPage() {
         </motion.form>
       ) : null}
 
-      <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-        <h2 className="font-medium text-white">Listado</h2>
-        {loadingProps || (propertyId && loadingData) ? (
-          <div className="flex justify-center py-12 text-slate-400">
+      <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <h2 className="font-medium text-[var(--color-text)]">
+          Listado{" "}
+          <span className="text-sm font-normal text-[var(--color-muted)]">
+            ({filteredPayments.length})
+          </span>
+        </h2>
+        {loadingProps || loadingData ? (
+          <div className="flex justify-center py-12 text-[var(--color-muted)]">
             <Loader2 className="h-8 w-8 animate-spin" />
           </div>
-        ) : !propertyId ? (
-          <p className="mt-3 text-sm text-slate-500">
-            Seleccioná una propiedad para ver los pagos registrados.
-          </p>
         ) : error ? (
-          <p className="mt-3 rounded-lg border border-red-400/30 bg-red-950/30 px-3 py-2 text-sm text-red-200">
+          <p className="mt-3 rounded-lg border border-[color-mix(in_srgb,var(--color-danger)_35%,transparent)] bg-[var(--color-danger-soft)] px-3 py-2 text-sm text-[var(--color-danger)]">
             {error}
           </p>
         ) : filteredPayments.length === 0 ? (
           <EmptyState
             icon={CreditCard}
             title={
-              periodFilter.trim()
-                ? "Sin pagos en ese período"
+              periodFilter.trim() || propertyId
+                ? "Sin pagos con esos filtros"
                 : "Sin pagos registrados"
             }
             description={
-              periodFilter.trim()
-                ? "Ajustá el filtro de período o registrá el cobro correspondiente."
-                : "Los pagos del contrato activo aparecerán aquí."
+              periodFilter.trim() || propertyId
+                ? "Ajustá propiedad o período, o registrá un cobro."
+                : "Los pagos aparecerán aquí cuando los registres."
             }
           />
         ) : (
-          <ul className="mt-3 divide-y divide-white/5">
+          <ul className="mt-3 divide-y divide-[var(--color-border)]">
             {filteredPayments.map((p) => (
               <li
                 key={p.id}
                 className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
               >
                 <div>
-                  <p className="text-slate-200">
+                  <p className="text-[var(--color-text)]">
                     {p.period} · {formatMoney(p.baseAmount)}
                     {Number(p.penaltyAmount) > 0
                       ? ` (+${formatMoney(p.penaltyAmount)})`
                       : ""}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[var(--color-muted)]">
                     {propertyNameById.get(p.propertyId) ?? "Propiedad"} ·{" "}
                     {formatDate(p.paidAt)}
                     {p.method ? ` · ${p.method}` : ""}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
 
@@ -48,7 +49,10 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
       <motion.div
         className="w-full max-w-md"
         initial={{ opacity: 0, y: 24 }}
@@ -61,13 +65,13 @@ export function LoginPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.45 }}
         >
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-black/20">
-            <Building2 className="h-7 w-7 text-slate-300" strokeWidth={1.5} />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-soft)] shadow-lg shadow-black/20">
+            <Building2 className="h-7 w-7 text-[var(--color-muted)]" strokeWidth={1.5} />
           </div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-white">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[var(--color-text)]">
             Sistema de Gestión
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-[var(--color-muted)]">
             Iniciá sesión para continuar
           </p>
         </motion.div>
@@ -82,7 +86,7 @@ export function LoginPage() {
           {serverError && (
             <motion.div
               role="alert"
-              className="mb-5 rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-200"
+              className="mb-5 rounded-lg border border-[color-mix(in_srgb,var(--color-danger)_35%,transparent)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
             >
@@ -94,22 +98,22 @@ export function LoginPage() {
             <div>
               <label
                 htmlFor="username"
-                className="mb-1.5 block text-sm font-medium text-slate-300"
+                className="mb-1.5 block text-sm font-medium text-[var(--color-muted)]"
               >
                 Usuario
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
                 <input
                   id="username"
                   type="text"
                   autoComplete="username"
-                  className="w-full rounded-lg border border-white/10 bg-navy-900/60 py-2.5 pl-10 pr-3 text-white outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
+                  className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] py-2.5 pl-10 pr-3 text-[var(--color-text)] outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
                   {...register("username")}
                 />
               </div>
               {errors.username && (
-                <p className="mt-1 text-xs text-red-300">
+                <p className="mt-1 text-xs text-[var(--color-danger)]">
                   {errors.username.message}
                 </p>
               )}
@@ -118,22 +122,22 @@ export function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-sm font-medium text-slate-300"
+                className="mb-1.5 block text-sm font-medium text-[var(--color-muted)]"
               >
                 Contraseña
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
                 <input
                   id="password"
                   type="password"
                   autoComplete="current-password"
-                  className="w-full rounded-lg border border-white/10 bg-navy-900/60 py-2.5 pl-10 pr-3 text-white outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
+                  className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] py-2.5 pl-10 pr-3 text-[var(--color-text)] outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
                   {...register("password")}
                 />
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-red-300">
+                <p className="mt-1 text-xs text-[var(--color-danger)]">
                   {errors.password.message}
                 </p>
               )}

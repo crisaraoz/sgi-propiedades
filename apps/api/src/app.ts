@@ -10,6 +10,7 @@ import { documentsRouter } from "./routes/documents.js";
 import { searchRouter } from "./routes/search.js";
 import { dashboardRouter } from "./routes/dashboard.js";
 import { usersRouter } from "./routes/users.js";
+import { receiptsRouter } from "./routes/receipts.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
@@ -20,6 +21,7 @@ export function createApp() {
   app.use("/properties", propertiesRouter);
   app.use("/leases", leasesRouter);
   app.use("/payments", paymentsRouter);
+  app.use("/receipts", receiptsRouter);
   app.use("/expenses", expensesRouter);
   app.use("/documents", documentsRouter);
   app.use("/search", searchRouter);

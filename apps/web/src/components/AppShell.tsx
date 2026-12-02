@@ -1,16 +1,21 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Building2,
   CreditCard,
+  FileCheck2,
   LayoutDashboard,
   LogOut,
+  Menu,
+  PanelLeftClose,
   Receipt,
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { SearchBar } from "./SearchBar";
+import { ThemeToggle } from "./ThemeToggle";
 
 type NavItem = {
   to: string;
@@ -23,16 +28,19 @@ const navItems: NavItem[] = [
   { to: "/", label: "Resumen", icon: LayoutDashboard },
   { to: "/properties", label: "Propiedades", icon: Building2 },
   { to: "/payments", label: "Pagos", icon: CreditCard },
+  { to: "/receipts", label: "Recibos y Conciliación", icon: FileCheck2 },
   { to: "/expenses", label: "Gastos", icon: Receipt },
   { to: "/users", label: "Usuarios", icon: Users, adminOnly: true },
 ];
+
+const SIDEBAR_KEY = "sgi-sidebar-open";
 
 function linkClassName({ isActive }: { isActive: boolean }) {
   return [
     "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition",
     isActive
-      ? "bg-white/10 text-white shadow-inner shadow-black/10"
-      : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
+      ? "bg-white/15 text-white shadow-inner shadow-black/10"
+      : "text-[var(--color-sidebar-muted)] hover:bg-white/10 hover:text-white",
   ].join(" ");
 }
 
@@ -41,6 +49,24 @@ export function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const isAdmin = user?.role === "ADMIN";
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    try {
+      const stored = localStorage.getItem(SIDEBAR_KEY);
+      if (stored === "0") return false;
+      if (stored === "1") return true;
+    } catch {
+      /* ignore */
+    }
+    return true;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, sidebarOpen ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  }, [sidebarOpen]);
 
   const handleLogout = () => {
     logout();
@@ -51,53 +77,96 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen">
-      <motion.aside
-        className="flex w-60 shrink-0 flex-col border-r border-white/10 bg-navy-950/40 px-4 py-6 backdrop-blur-sm"
-        initial={{ opacity: 0, x: -16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="mb-8 px-2">
-          <p className="font-serif text-lg font-semibold text-white">SGI</p>
-          <p className="text-xs text-slate-500">Gestión de propiedades</p>
-        </div>
-        <nav className="flex flex-1 flex-col gap-1">
-          {visibleNav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={linkClassName}
-            >
-              <item.icon
-                className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-slate-300"
-                strokeWidth={1.75}
-              />
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-        <p className="mt-6 truncate px-2 text-xs text-slate-500">
-          {user?.name ?? user?.username}
-        </p>
-      </motion.aside>
+      <AnimatePresence initial={false}>
+        {sidebarOpen ? (
+          <motion.aside
+            key="sidebar"
+            className="flex w-60 shrink-0 flex-col px-4 py-6"
+            style={{
+              background: "var(--color-sidebar)",
+              color: "var(--color-sidebar-fg)",
+            }}
+            initial={{ opacity: 0, x: -24, width: 0 }}
+            animate={{ opacity: 1, x: 0, width: 240 }}
+            exit={{ opacity: 0, x: -24, width: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="mb-6 flex items-start justify-between gap-2 px-2">
+              <div>
+                <p className="font-serif text-lg font-semibold text-white">SGI</p>
+                <p className="text-xs text-[var(--color-sidebar-muted)]">
+                  Gestión de propiedades
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(false)}
+                className="rounded-lg p-1.5 text-[var(--color-sidebar-muted)] transition hover:bg-white/10 hover:text-white"
+                aria-label="Ocultar menú"
+                title="Ocultar menú"
+              >
+                <PanelLeftClose className="h-4 w-4" />
+              </button>
+            </div>
+            <nav className="flex flex-1 flex-col gap-1">
+              {visibleNav.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={linkClassName}
+                >
+                  <item.icon
+                    className="h-4 w-4 shrink-0 opacity-80 transition group-hover:opacity-100"
+                    strokeWidth={1.75}
+                  />
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+            <p className="mt-6 truncate px-2 text-xs text-[var(--color-sidebar-muted)]">
+              {user?.name ?? user?.username}
+            </p>
+          </motion.aside>
+        ) : null}
+      </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <motion.header
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-navy-900/30 px-6 py-4 backdrop-blur-sm"
+          className="flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4"
+          style={{
+            background: "var(--color-header)",
+            borderColor: "var(--color-border)",
+          }}
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.05 }}
         >
-          <SearchBar />
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10"
-          >
-            <LogOut className="h-4 w-4" />
-            Salir
-          </button>
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            {!sidebarOpen ? (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="ui-btn-ghost shrink-0 px-2.5"
+                aria-label="Mostrar menú"
+                title="Mostrar menú"
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+            ) : null}
+            <SearchBar />
+          </div>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="ui-btn-ghost"
+            >
+              <LogOut className="h-4 w-4" />
+              Salir
+            </button>
+          </div>
         </motion.header>
 
         <main className="flex-1 overflow-auto px-6 py-8">

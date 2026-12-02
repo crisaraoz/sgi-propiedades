@@ -51,15 +51,15 @@ export function DocumentFilePreview({
 
   if (loading) {
     return (
-      <div className="flex h-32 items-center justify-center rounded-lg bg-white/5">
-        <Loader2 className="h-6 w-6 animate-spin text-slate-500" />
+      <div className="flex h-32 items-center justify-center rounded-lg bg-[var(--color-surface-soft)]">
+        <Loader2 className="h-6 w-6 animate-spin text-[var(--color-muted)]" />
       </div>
     );
   }
 
   if (error || !url) {
     return (
-      <p className="text-xs text-red-300">No se pudo cargar el archivo.</p>
+      <p className="text-xs text-[var(--color-danger)]">No se pudo cargar el archivo.</p>
     );
   }
 
@@ -81,7 +81,7 @@ export function DocumentFilePreview({
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-[var(--color-accent)] transition hover:bg-white/10"
+        className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-soft)] px-3 py-2 text-sm text-[var(--color-accent)] transition hover:bg-[var(--color-accent-soft)]"
       >
         <FileText className="h-4 w-4" />
         Ver PDF

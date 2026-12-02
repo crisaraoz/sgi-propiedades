@@ -20,7 +20,7 @@ export type PropertyRecord = {
 };
 
 const inputCls =
-  "w-full rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
+  "w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
 
 type Props = {
   open: boolean;
@@ -100,20 +100,20 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
             onClick={handleClose}
           />
           <motion.aside
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-white/10 bg-navy-950/95 shadow-2xl backdrop-blur-md"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-[var(--color-border)] bg-navy-950/95 shadow-2xl backdrop-blur-md"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
           >
-            <header className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <h2 className="font-serif text-xl font-semibold text-white">
+            <header className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
+              <h2 className="font-serif text-xl font-semibold text-[var(--color-text)]">
                 Nueva propiedad
               </h2>
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-2 text-[var(--color-muted)] transition hover:bg-[var(--color-accent-soft)] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -128,7 +128,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                     {error}
                   </p>
                 ) : null}
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Nombre
                   <input
                     required
@@ -139,7 +139,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                     }
                   />
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Tipo
                   <select
                     className={`${inputCls} mt-1`}
@@ -155,7 +155,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                     ))}
                   </select>
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Estado
                   <select
                     className={`${inputCls} mt-1`}
@@ -171,7 +171,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                     ))}
                   </select>
                 </label>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Dirección
                   <input
                     required
@@ -183,7 +183,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                   />
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block text-sm text-slate-400">
+                  <label className="block text-sm text-[var(--color-muted)]">
                     Localidad
                     <input
                       required
@@ -194,7 +194,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                       }
                     />
                   </label>
-                  <label className="block text-sm text-slate-400">
+                  <label className="block text-sm text-[var(--color-muted)]">
                     Provincia
                     <input
                       required
@@ -206,7 +206,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                     />
                   </label>
                 </div>
-                <label className="block text-sm text-slate-400">
+                <label className="block text-sm text-[var(--color-muted)]">
                   Notas
                   <textarea
                     rows={3}
@@ -218,11 +218,11 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
                   />
                 </label>
               </div>
-              <div className="mt-auto flex gap-3 border-t border-white/10 pt-5">
+              <div className="mt-auto flex gap-3 border-t border-[var(--color-border)] pt-5">
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 rounded-lg border border-white/10 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5"
+                  className="flex-1 rounded-lg border border-[var(--color-border)] px-4 py-2.5 text-sm text-[var(--color-muted)] transition hover:bg-[var(--color-surface-soft)]"
                 >
                   Cancelar
                 </button>

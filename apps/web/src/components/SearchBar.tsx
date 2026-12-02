@@ -92,7 +92,7 @@ export function SearchBar() {
         Buscar propiedades u ocupantes
       </label>
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]" />
         <input
           id="global-search"
           type="search"
@@ -107,11 +107,11 @@ export function SearchBar() {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          className="w-full rounded-lg border border-white/10 bg-navy-900/50 py-2 pl-10 pr-10 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25"
+          className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] py-2 pl-10 pr-10 text-sm text-[var(--color-text)] outline-none transition placeholder:text-[var(--color-muted)] focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25"
         />
         {loading ? (
           <Loader2
-            className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-slate-500"
+            className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[var(--color-muted)]"
             aria-hidden
           />
         ) : null}
@@ -126,19 +126,19 @@ export function SearchBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 max-h-80 overflow-y-auto rounded-xl border border-white/10 bg-navy-950/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-md"
+            className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 max-h-80 overflow-y-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-panel"
           >
             {error ? (
-              <p className="px-3 py-2 text-sm text-red-300">{error}</p>
+              <p className="px-3 py-2 text-sm text-[var(--color-danger)]">{error}</p>
             ) : null}
             {!loading && !error && !hasResults ? (
-              <p className="px-3 py-2 text-sm text-slate-500">
+              <p className="px-3 py-2 text-sm text-[var(--color-muted)]">
                 Sin resultados para «{trimmed}»
               </p>
             ) : null}
             {results?.properties.length ? (
               <section className="mb-1">
-                <p className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <p className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">
                   Propiedades
                 </p>
                 <ul className="space-y-0.5">
@@ -151,12 +151,12 @@ export function SearchBar() {
                           setOpen(false);
                           setQuery("");
                         }}
-                        className="flex items-start gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/5"
+                        className="flex items-start gap-2 rounded-lg px-3 py-2 text-left text-sm text-[var(--color-text)] transition hover:bg-[var(--color-surface-soft)]"
                       >
-                        <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                        <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-muted)]" />
                         <span>
                           <span className="block font-medium">{p.name}</span>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-[var(--color-muted)]">
                             {p.address}, {p.locality}
                           </span>
                         </span>
@@ -168,7 +168,7 @@ export function SearchBar() {
             ) : null}
             {results?.occupants.length ? (
               <section>
-                <p className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <p className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">
                   Ocupantes
                 </p>
                 <ul className="space-y-0.5">
@@ -182,12 +182,12 @@ export function SearchBar() {
                           setOpen(false);
                           setQuery("");
                         }}
-                        className="flex items-start gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/5"
+                        className="flex items-start gap-2 rounded-lg px-3 py-2 text-left text-sm text-[var(--color-text)] transition hover:bg-[var(--color-surface-soft)]"
                       >
-                        <User className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                        <User className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-muted)]" />
                         <span>
                           <span className="block font-medium">{o.fullName}</span>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-[var(--color-muted)]">
                             {o.documentId}
                           </span>
                         </span>

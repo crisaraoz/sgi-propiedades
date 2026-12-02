@@ -32,7 +32,7 @@ const cardMotion = {
 };
 
 const inputCls =
-  "rounded-lg border border-white/10 bg-navy-900/50 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
+  "rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/25";
 
 const roleLabels: Record<UserRole, string> = {
   ADMIN: "Administrador",
@@ -113,7 +113,7 @@ export function UsersPage() {
 
   if (authLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-400">
+      <div className="flex justify-center py-16 text-[var(--color-muted)]">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );
@@ -205,10 +205,10 @@ export function UsersPage() {
         transition={{ duration: 0.4 }}
       >
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-white">
+          <h1 className="font-serif text-3xl font-semibold text-[var(--color-text)]">
             Usuarios
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
             Altas y permisos del equipo (solo administradores)
           </p>
         </div>
@@ -229,11 +229,11 @@ export function UsersPage() {
       {showCreate ? (
         <motion.form
           onSubmit={createUser}
-          className="space-y-3 rounded-xl border border-white/10 bg-[var(--color-surface)] p-5"
+          className="space-y-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
           {...cardMotion}
           transition={{ duration: 0.35 }}
         >
-          <h2 className="flex items-center gap-2 font-medium text-white">
+          <h2 className="flex items-center gap-2 font-medium text-[var(--color-text)]">
             <Users className="h-4 w-4 text-[var(--color-accent)]" />
             Nuevo usuario
           </h2>
@@ -248,7 +248,7 @@ export function UsersPage() {
             </p>
           ) : null}
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Usuario
               <input
                 required
@@ -260,7 +260,7 @@ export function UsersPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Contraseña
               <input
                 type="password"
@@ -274,7 +274,7 @@ export function UsersPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Nombre
               <input
                 required
@@ -285,7 +285,7 @@ export function UsersPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Email (opcional)
               <input
                 type="email"
@@ -296,7 +296,7 @@ export function UsersPage() {
                 }
               />
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-[var(--color-muted)]">
               Rol
               <select
                 className={`${inputCls} mt-1 w-full`}
@@ -322,10 +322,10 @@ export function UsersPage() {
         </motion.form>
       ) : null}
 
-      <section className="rounded-xl border border-white/10 bg-[var(--color-surface)] p-5">
-        <h2 className="font-medium text-white">Listado</h2>
+      <section className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <h2 className="font-medium text-[var(--color-text)]">Listado</h2>
         {loading ? (
-          <div className="flex justify-center py-12 text-slate-400">
+          <div className="flex justify-center py-12 text-[var(--color-muted)]">
             <Loader2 className="h-8 w-8 animate-spin" />
           </div>
         ) : forbidden ? (
@@ -343,7 +343,7 @@ export function UsersPage() {
             description="Creá operadores o administradores para que accedan al sistema."
           />
         ) : (
-          <ul className="mt-3 divide-y divide-white/5">
+          <ul className="mt-3 divide-y divide-[var(--color-border)]">
             {users.map((u) => (
               <li key={u.id} className="py-3 text-sm">
                 {editingId === u.id ? (
@@ -359,7 +359,7 @@ export function UsersPage() {
                       </p>
                     ) : null}
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <label className="block text-sm text-slate-400">
+                      <label className="block text-sm text-[var(--color-muted)]">
                         Usuario
                         <input
                           required
@@ -370,7 +370,7 @@ export function UsersPage() {
                           }
                         />
                       </label>
-                      <label className="block text-sm text-slate-400">
+                      <label className="block text-sm text-[var(--color-muted)]">
                         Nueva contraseña (opcional)
                         <input
                           type="password"
@@ -383,7 +383,7 @@ export function UsersPage() {
                           }
                         />
                       </label>
-                      <label className="block text-sm text-slate-400">
+                      <label className="block text-sm text-[var(--color-muted)]">
                         Nombre
                         <input
                           required
@@ -394,7 +394,7 @@ export function UsersPage() {
                           }
                         />
                       </label>
-                      <label className="block text-sm text-slate-400">
+                      <label className="block text-sm text-[var(--color-muted)]">
                         Email
                         <input
                           type="email"
@@ -405,7 +405,7 @@ export function UsersPage() {
                           }
                         />
                       </label>
-                      <label className="block text-sm text-slate-400">
+                      <label className="block text-sm text-[var(--color-muted)]">
                         Rol
                         <select
                           className={`${inputCls} mt-1 w-full`}
@@ -421,14 +421,14 @@ export function UsersPage() {
                           <option value="ADMIN">Administrador</option>
                         </select>
                       </label>
-                      <label className="flex items-center gap-2 pt-6 text-sm text-slate-300">
+                      <label className="flex items-center gap-2 pt-6 text-sm text-[var(--color-muted)]">
                         <input
                           type="checkbox"
                           checked={editForm.active}
                           onChange={(e) =>
                             setEditForm({ ...editForm, active: e.target.checked })
                           }
-                          className="rounded border-white/20 bg-navy-900/50"
+                          className="rounded border-white/20 bg-[var(--color-input)]"
                         />
                         Activo
                       </label>
@@ -444,7 +444,7 @@ export function UsersPage() {
                       <button
                         type="button"
                         onClick={cancelEdit}
-                        className="rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300"
+                        className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-muted)]"
                       >
                         Cancelar
                       </button>
@@ -453,16 +453,16 @@ export function UsersPage() {
                 ) : (
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-slate-200">
+                      <p className="text-[var(--color-text)]">
                         {u.name}{" "}
-                        <span className="text-slate-500">@{u.username}</span>
+                        <span className="text-[var(--color-muted)]">@{u.username}</span>
                         {!u.active ? (
                           <span className="ml-2 text-xs text-amber-300">
                             (inactivo)
                           </span>
                         ) : null}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--color-muted)]">
                         {roleLabels[u.role]}
                         {u.email ? ` · ${u.email}` : ""}
                         {" · Alta "}
@@ -472,7 +472,7 @@ export function UsersPage() {
                     <button
                       type="button"
                       onClick={() => startEdit(u)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/5"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-muted)] transition hover:bg-[var(--color-surface-soft)]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Editar
