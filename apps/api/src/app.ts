@@ -11,17 +11,21 @@ import { searchRouter } from "./routes/search.js";
 import { dashboardRouter } from "./routes/dashboard.js";
 import { usersRouter } from "./routes/users.js";
 import { receiptsRouter } from "./routes/receipts.js";
+import { ipcRouter } from "./routes/ipc.js";
+import { backupRouter } from "./routes/backup.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
   const app = express();
   app.use(cors({ origin: env.WEB_ORIGIN }));
-  app.use(express.json());
+  app.use(express.json({ limit: "10mb" }));
   app.use("/auth", authRouter);
   app.use("/properties", propertiesRouter);
   app.use("/leases", leasesRouter);
   app.use("/payments", paymentsRouter);
   app.use("/receipts", receiptsRouter);
+  app.use("/ipc", ipcRouter);
+  app.use("/backup", backupRouter);
   app.use("/expenses", expensesRouter);
   app.use("/documents", documentsRouter);
   app.use("/search", searchRouter);

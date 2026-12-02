@@ -181,3 +181,11 @@ model Document {
   property     Property         @relation(fields: [propertyId], references: [id])
   uploadedBy   User?            @relation("DocumentUploader", fields: [uploadedById], references: [id])
 }
+
+model IpcIndex {
+  id                String   @id @default(cuid())
+  period            String   @unique
+  variationPercent  Decimal
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

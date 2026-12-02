@@ -12,6 +12,8 @@ import { PaymentsPage } from "./pages/PaymentsPage";
 import { PropertiesPage } from "./pages/PropertiesPage";
 import { PropertyDetailPage } from "./pages/PropertyDetailPage";
 import { ReceiptsPage } from "./pages/ReceiptsPage";
+import { IpcIncreasesPage } from "./pages/IpcIncreasesPage";
+import { IpcSettingsPage } from "./pages/IpcSettingsPage";
 
 export default function App() {
   return (
@@ -34,6 +36,8 @@ export default function App() {
                 <Route path="properties/:id" element={<PropertyDetailPage />} />
                 <Route path="payments" element={<PaymentsPage />} />
                 <Route path="receipts" element={<ReceiptsPage />} />
+                <Route path="ipc" element={<IpcIncreasesPage />} />
+                <Route path="settings/ipc" element={<IpcSettingsPage />} />
                 <Route path="expenses" element={<ExpensesPage />} />
                 <Route path="users" element={<UsersPage />} />
               </Route>

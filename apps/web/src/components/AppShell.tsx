@@ -2,12 +2,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Building2,
   CreditCard,
+  Database,
   FileCheck2,
   LayoutDashboard,
   LogOut,
   Menu,
   PanelLeftClose,
   Receipt,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -29,7 +31,9 @@ const navItems: NavItem[] = [
   { to: "/properties", label: "Propiedades", icon: Building2 },
   { to: "/payments", label: "Pagos", icon: CreditCard },
   { to: "/receipts", label: "Recibos y Conciliación", icon: FileCheck2 },
+  { to: "/ipc", label: "Aumentos por IPC", icon: TrendingUp },
   { to: "/expenses", label: "Gastos", icon: Receipt },
+  { to: "/settings/ipc", label: "Respaldo e Índices IPC", icon: Database },
   { to: "/users", label: "Usuarios", icon: Users, adminOnly: true },
 ];
 

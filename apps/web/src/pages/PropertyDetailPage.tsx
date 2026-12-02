@@ -139,6 +139,8 @@ export function PropertyDetailPage() {
     paymentDueDay: "10",
     status: "ACTIVE",
     notes: "",
+    adjustmentFrequencyMonths: "3",
+    nextAdjustmentDate: "",
   });
   const [occupantForm, setOccupantForm] = useState({
     leaseId: "",
@@ -294,6 +296,10 @@ export function PropertyDetailPage() {
         paymentDueDay: Number(leaseForm.paymentDueDay),
         status: leaseForm.status,
         notes: leaseForm.notes.trim() || undefined,
+        adjustmentFrequencyMonths: leaseForm.adjustmentFrequencyMonths
+          ? Number(leaseForm.adjustmentFrequencyMonths)
+          : null,
+        nextAdjustmentDate: leaseForm.nextAdjustmentDate || null,
       }),
     });
     if (res.status === 409) {
@@ -757,6 +763,39 @@ export function PropertyDetailPage() {
                       />
                     </label>
                   </div>
+                  {leaseForm.kind === "RENTAL" ? (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <label className="block text-sm text-[var(--color-muted)]">
+                        Frecuencia ajuste IPC (meses)
+                        <input
+                          type="number"
+                          min={1}
+                          className={`${inputCls} mt-1`}
+                          value={leaseForm.adjustmentFrequencyMonths}
+                          onChange={(e) =>
+                            setLeaseForm({
+                              ...leaseForm,
+                              adjustmentFrequencyMonths: e.target.value,
+                            })
+                          }
+                        />
+                      </label>
+                      <label className="block text-sm text-[var(--color-muted)]">
+                        Próximo ajuste
+                        <input
+                          type="date"
+                          className={`${inputCls} mt-1`}
+                          value={leaseForm.nextAdjustmentDate}
+                          onChange={(e) =>
+                            setLeaseForm({
+                              ...leaseForm,
+                              nextAdjustmentDate: e.target.value,
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
+                  ) : null}
                   <button
                     type="submit"
                     className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white"
