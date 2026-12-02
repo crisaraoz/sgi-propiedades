@@ -5,6 +5,8 @@ import { AuthProvider } from "./lib/auth";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ModulePlaceholder } from "./pages/ModulePlaceholder";
+import { PropertiesPage } from "./pages/PropertiesPage";
+import { PropertyDetailPage } from "./pages/PropertyDetailPage";
 
 export default function App() {
   return (
@@ -21,10 +23,8 @@ export default function App() {
             }
           >
             <Route index element={<DashboardPage />} />
-            <Route
-              path="properties/*"
-              element={<ModulePlaceholder title="Propiedades" />}
-            />
+            <Route path="properties" element={<PropertiesPage />} />
+            <Route path="properties/:id" element={<PropertyDetailPage />} />
             <Route
               path="payments"
               element={<ModulePlaceholder title="Pagos" />}
