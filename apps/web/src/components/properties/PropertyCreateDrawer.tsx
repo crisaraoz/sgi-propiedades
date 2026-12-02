@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { apiFetch } from "../../lib/api";
+import { useToast } from "../../lib/toast";
 import {
   propertyStatusLabels,
   propertyTypeLabels,
@@ -41,6 +42,7 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
   const [form, setForm] = useState(defaultForm);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   const reset = () => {
     setForm(defaultForm);
@@ -66,14 +68,19 @@ export function PropertyCreateDrawer({ open, onClose, onCreated }: Props) {
         body: JSON.stringify(body),
       });
       if (!res.ok) {
-        setError("No se pudo crear la propiedad");
+        const msg = "No se pudo crear la propiedad";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       const created = (await res.json()) as PropertyRecord;
+      toast.success("Propiedad creada");
       onCreated(created);
       handleClose();
     } catch {
-      setError("No se pudo crear la propiedad");
+      const msg = "No se pudo crear la propiedad";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setSaving(false);
     }

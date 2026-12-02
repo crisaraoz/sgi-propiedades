@@ -11,6 +11,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { DocumentFilePreview } from "../components/properties/DocumentFilePreview";
 import { apiFetch } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { useToastOn } from "../lib/toast";
 import { formatDate, formatDateInput, formatMoney } from "../lib/format";
 import {
   documentCategoryLabels,
@@ -168,6 +169,9 @@ export function PropertyDetailPage() {
 
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionOk, setActionOk] = useState<string | null>(null);
+
+  useToastOn(actionOk, "success");
+  useToastOn(actionError, "error");
 
   const setTab = (next: TabId) => {
     setSearchParams({ tab: next }, { replace: true });

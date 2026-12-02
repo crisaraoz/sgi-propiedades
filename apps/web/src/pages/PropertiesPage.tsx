@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Building2, Loader2, Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { EmptyState } from "../components/EmptyState";
 import {
   PropertyCreateDrawer,
   type PropertyRecord,
@@ -104,9 +105,31 @@ export function PropertiesPage() {
           {error}
         </p>
       ) : filtered.length === 0 ? (
-        <p className="rounded-xl border border-white/10 bg-[var(--color-surface)] px-5 py-8 text-center text-sm text-slate-500">
-          No hay propiedades para mostrar.
-        </p>
+        <EmptyState
+          icon={Building2}
+          title={
+            query.trim()
+              ? "Sin coincidencias"
+              : "Todavía no hay propiedades"
+          }
+          description={
+            query.trim()
+              ? "Probá con otro nombre, dirección o localidad."
+              : "Registrá el primer inmueble para comenzar a gestionar contratos y pagos."
+          }
+          action={
+            !query.trim() ? (
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110"
+              >
+                <Plus className="h-4 w-4" />
+                Nueva propiedad
+              </button>
+            ) : undefined
+          }
+        />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (

@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useAuth } from "../lib/auth";
+import { useToast } from "../lib/toast";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Ingresá tu usuario"),
@@ -18,6 +19,7 @@ export function LoginPage() {
   const { login, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
+  const toast = useToast();
 
   const {
     register,
@@ -38,9 +40,10 @@ export function LoginPage() {
       await login(values.username, values.password);
       navigate("/", { replace: true });
     } catch (err) {
-      setServerError(
-        err instanceof Error ? err.message : "No se pudo iniciar sesión",
-      );
+      const msg =
+        err instanceof Error ? err.message : "No se pudo iniciar sesión";
+      setServerError(msg);
+      toast.error(msg);
     }
   };
 

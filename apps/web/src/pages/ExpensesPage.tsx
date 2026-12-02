@@ -9,7 +9,9 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import type { PropertyRecord } from "../components/properties/PropertyCreateDrawer";
+import { EmptyState } from "../components/EmptyState";
 import { apiFetch } from "../lib/api";
+import { useToastOn } from "../lib/toast";
 import { formatDate, formatDateInput, formatMoney } from "../lib/format";
 
 type Expense = {
@@ -47,6 +49,9 @@ export function ExpensesPage() {
     amount: "",
     notes: "",
   });
+
+  useToastOn(formOk, "success");
+  useToastOn(formError, "error");
 
   useEffect(() => {
     let cancelled = false;
@@ -314,11 +319,19 @@ export function ExpensesPage() {
             {error}
           </p>
         ) : filteredExpenses.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">
-            {categoryFilter.trim()
-              ? "No hay gastos con esa categoría."
-              : "Sin gastos para esta propiedad."}
-          </p>
+          <EmptyState
+            icon={Receipt}
+            title={
+              categoryFilter.trim()
+                ? "Sin gastos en esa categoría"
+                : "Sin gastos registrados"
+            }
+            description={
+              categoryFilter.trim()
+                ? "Probá otra categoría o registrá un nuevo gasto."
+                : "Sumá mantenimiento, servicios u otros costos de la propiedad."
+            }
+          />
         ) : (
           <ul className="mt-3 divide-y divide-white/5">
             {filteredExpenses.map((ex) => (

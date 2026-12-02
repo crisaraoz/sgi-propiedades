@@ -9,7 +9,9 @@ import {
 } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { PropertyRecord } from "../components/properties/PropertyCreateDrawer";
+import { EmptyState } from "../components/EmptyState";
 import { apiFetch } from "../lib/api";
+import { useToastOn } from "../lib/toast";
 import { formatDate, formatDateInput, formatMoney } from "../lib/format";
 
 type Lease = {
@@ -78,6 +80,9 @@ export function PaymentsPage() {
   const [showForm, setShowForm] = useState(
     Boolean(urlLeaseId || urlPeriod),
   );
+
+  useToastOn(formOk, "success");
+  useToastOn(formError, "error");
 
   const [paymentForm, setPaymentForm] = useState({
     leaseId: urlLeaseId,
@@ -405,11 +410,19 @@ export function PaymentsPage() {
             {error}
           </p>
         ) : filteredPayments.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">
-            {periodFilter.trim()
-              ? "No hay pagos para ese período."
-              : "Sin pagos registrados para esta propiedad."}
-          </p>
+          <EmptyState
+            icon={CreditCard}
+            title={
+              periodFilter.trim()
+                ? "Sin pagos en ese período"
+                : "Sin pagos registrados"
+            }
+            description={
+              periodFilter.trim()
+                ? "Ajustá el filtro de período o registrá el cobro correspondiente."
+                : "Los pagos del contrato activo aparecerán aquí."
+            }
+          />
         ) : (
           <ul className="mt-3 divide-y divide-white/5">
             {filteredPayments.map((p) => (

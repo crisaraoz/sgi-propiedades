@@ -7,8 +7,10 @@ import {
   type FormEvent,
 } from "react";
 import { Navigate } from "react-router-dom";
+import { EmptyState } from "../components/EmptyState";
 import { apiFetch } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { useToastOn } from "../lib/toast";
 import { formatDate } from "../lib/format";
 
 type UserRole = "ADMIN" | "OPERATOR";
@@ -74,6 +76,11 @@ export function UsersPage() {
   const [editError, setEditError] = useState<string | null>(null);
   const [editOk, setEditOk] = useState<string | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
+
+  useToastOn(createOk, "success");
+  useToastOn(editOk, "success");
+  useToastOn(createError, "error");
+  useToastOn(editError, "error");
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -330,7 +337,11 @@ export function UsersPage() {
             {error}
           </p>
         ) : users.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">No hay usuarios registrados.</p>
+          <EmptyState
+            icon={Users}
+            title="Sin usuarios adicionales"
+            description="Creá operadores o administradores para que accedan al sistema."
+          />
         ) : (
           <ul className="mt-3 divide-y divide-white/5">
             {users.map((u) => (
