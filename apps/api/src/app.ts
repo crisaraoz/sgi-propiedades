@@ -3,6 +3,7 @@ import cors from "cors";
 import { env } from "./env.js";
 import { authRouter } from "./routes/auth.js";
 import { propertiesRouter } from "./routes/properties.js";
+import { leasesRouter } from "./routes/leases.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
@@ -11,6 +12,7 @@ export function createApp() {
   app.use(express.json());
   app.use("/auth", authRouter);
   app.use("/properties", propertiesRouter);
+  app.use("/leases", leasesRouter);
   app.use(errorHandler);
   return app;
 }
