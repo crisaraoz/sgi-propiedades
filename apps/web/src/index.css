@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-from: #0a1628;
+  --color-bg-to: #1a3358;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-text: #e8edf3;
+  --color-muted: #94a3b8;
+  --color-accent: #3d7ab8;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-mist antialiased;
+    background: linear-gradient(
+      145deg,
+      var(--color-bg-from) 0%,
+      #0f2140 45%,
+      var(--color-bg-to) 100%
+    );
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}

@@ -1,0 +1,159 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
+import { Building2, Loader2, Lock, User } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Navigate, useNavigate } from "react-router-dom";
+import { z } from "zod";
+import { useAuth } from "../lib/auth";
+
+const loginSchema = z.object({
+  username: z.string().min(1, "Ingresá tu usuario"),
+  password: z.string().min(1, "Ingresá tu contraseña"),
+});
+
+type LoginForm = z.infer<typeof loginSchema>;
+
+export function LoginPage() {
+  const { login, user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginForm>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { username: "", password: "" },
+  });
+
+  if (!authLoading && user) {
+    return <Navigate to="/" replace />;
+  }
+
+  const onSubmit = async (values: LoginForm) => {
+    setServerError(null);
+    try {
+      await login(values.username, values.password);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setServerError(
+        err instanceof Error ? err.message : "No se pudo iniciar sesión",
+      );
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4 py-12">
+      <motion.div
+        className="w-full max-w-md"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <motion.div
+          className="mb-8 text-center"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.45 }}
+        >
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-black/20">
+            <Building2 className="h-7 w-7 text-slate-300" strokeWidth={1.5} />
+          </div>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-white">
+            Sistema de Gestión
+          </h1>
+          <p className="mt-2 text-sm text-slate-400">
+            Iniciá sesión para continuar
+          </p>
+        </motion.div>
+
+        <motion.form
+          onSubmit={handleSubmit(onSubmit)}
+          className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 shadow-2xl shadow-black/30 backdrop-blur-md"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
+        >
+          {serverError && (
+            <motion.div
+              role="alert"
+              className="mb-5 rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-3 text-sm text-red-200"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+            >
+              {serverError}
+            </motion.div>
+          )}
+
+          <div className="space-y-5">
+            <div>
+              <label
+                htmlFor="username"
+                className="mb-1.5 block text-sm font-medium text-slate-300"
+              >
+                Usuario
+              </label>
+              <div className="relative">
+                <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <input
+                  id="username"
+                  type="text"
+                  autoComplete="username"
+                  className="w-full rounded-lg border border-white/10 bg-navy-900/60 py-2.5 pl-10 pr-3 text-white outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
+                  {...register("username")}
+                />
+              </div>
+              {errors.username && (
+                <p className="mt-1 text-xs text-red-300">
+                  {errors.username.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-1.5 block text-sm font-medium text-slate-300"
+              >
+                Contraseña
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <input
+                  id="password"
+                  type="password"
+                  autoComplete="current-password"
+                  className="w-full rounded-lg border border-white/10 bg-navy-900/60 py-2.5 pl-10 pr-3 text-white outline-none transition focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/30"
+                  {...register("password")}
+                />
+              </div>
+              {errors.password && (
+                <p className="mt-1 text-xs text-red-300">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <motion.button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            whileTap={{ scale: 0.98 }}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Ingresando…
+              </>
+            ) : (
+              "Ingresar"
+            )}
+          </motion.button>
+        </motion.form>
+      </motion.div>
+    </div>
+  );
+}
