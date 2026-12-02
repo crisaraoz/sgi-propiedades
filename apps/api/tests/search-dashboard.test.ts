@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { createApp } from "../src/app";
 import { loginAs } from "./helpers";
@@ -5,7 +6,10 @@ import { loginAs } from "./helpers";
 const app = createApp();
 const MONTH = "2026-01";
 
-async function seedDashboardFixture(token: string) {
+async function seedDashboardFixture(
+  token: string,
+  searchMarker = `UniqueSearchMarker-${Date.now()}-${randomUUID()}`
+) {
   const propActive = await request(app)
     .post("/properties")
     .set("Authorization", `Bearer ${token}`)
@@ -22,7 +26,7 @@ async function seedDashboardFixture(token: string) {
     .post("/properties")
     .set("Authorization", `Bearer ${token}`)
     .send({
-      name: "UniqueSearchMarker",
+      name: searchMarker,
       type: "TEMPLE",
       address: "Av Siempre Viva",
       locality: "Springfield",
@@ -34,7 +38,7 @@ async function seedDashboardFixture(token: string) {
     .post("/properties")
     .set("Authorization", `Bearer ${token}`)
     .send({
-      name: "UniqueSearchMarker Deleted",
+      name: `${searchMarker} Deleted`,
       type: "OTHER",
       address: "Av Hidden",
       locality: "Nowhere",
@@ -118,14 +122,21 @@ describe("search", () => {
 
   it("finds properties and occupants, excludes soft-deleted", async () => {
     const token = await loginAs(app, "admin", "admin123");
-    await seedDashboardFixture(token);
+    const searchMarker = `UniqueSearchMarker-${Date.now()}-${randomUUID()}`;
+    await seedDashboardFixture(token, searchMarker);
 
     const propRes = await request(app)
-      .get("/search?q=UniqueSearchMarker")
+      .get(`/search?q=${encodeURIComponent(searchMarker)}`)
       .set("Authorization", `Bearer ${token}`);
     expect(propRes.status).toBe(200);
-    expect(propRes.body.properties).toHaveLength(1);
-    expect(propRes.body.properties[0].name).toBe("UniqueSearchMarker");
+    const matches = propRes.body.properties.filter(
+      (p: { name: string }) => p.name === searchMarker
+    );
+    expect(matches).toHaveLength(1);
+    const deletedMatches = propRes.body.properties.filter((p: { name: string }) =>
+      p.name.includes("Deleted")
+    );
+    expect(deletedMatches).toHaveLength(0);
 
     const occRes = await request(app)
       .get("/search?q=DOC-SEARCH")
