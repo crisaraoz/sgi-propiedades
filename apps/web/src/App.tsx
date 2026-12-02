@@ -1,8 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { AuthProvider } from "./lib/auth";
+import { AppShell } from "./components/AppShell";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import { HomePage } from "./pages/HomePage";
+import { AuthProvider } from "./lib/auth";
+import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
+import { ModulePlaceholder } from "./pages/ModulePlaceholder";
 
 export default function App() {
   return (
@@ -14,10 +16,28 @@ export default function App() {
             path="/"
             element={
               <ProtectedRoute>
-                <HomePage />
+                <AppShell />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<DashboardPage />} />
+            <Route
+              path="properties/*"
+              element={<ModulePlaceholder title="Propiedades" />}
+            />
+            <Route
+              path="payments"
+              element={<ModulePlaceholder title="Pagos" />}
+            />
+            <Route
+              path="expenses"
+              element={<ModulePlaceholder title="Gastos" />}
+            />
+            <Route
+              path="users"
+              element={<ModulePlaceholder title="Usuarios" />}
+            />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
