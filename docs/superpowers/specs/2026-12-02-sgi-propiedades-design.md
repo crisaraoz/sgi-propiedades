@@ -53,10 +53,10 @@ Browser (React/Vite)
 | Web | React + TypeScript + Vite |
 | API | Node.js + Express + TypeScript |
 | ORM | Prisma |
-| DB | PostgreSQL |
+| DB | SQLite (archivo local; suficiente para ≤3 usuarios; Postgres opcional a futuro) |
 | Auth | JWT + bcrypt; roles ADMIN / OPERATOR |
 | Archivos | Multipart → carpeta `uploads/` en el servidor |
-| DX local | docker-compose para Postgres; workspaces npm |
+| DX local | SQLite en `apps/api/prisma/dev.db`; workspaces npm; docker-compose Postgres queda opcional/futuro |
 
 ### Estructura de repo
 ```
@@ -196,7 +196,7 @@ Objetivo: **visiblemente linda y fluida**, no un panel genérico.
 | Tema | Decisión |
 |------|----------|
 | Alcance | MVP cliente + base para IPC/recibos |
-| SQL | PostgreSQL |
+| SQL | SQLite (local y prod liviana); Postgres diferido |
 | Archivos | Disco local del servidor |
 | Usuarios concurrentes | ≤ 3 |
 | Hosting | Local primero; VPS barato después |

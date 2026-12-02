@@ -4,20 +4,21 @@
 
 **Goal:** Construir la webapp MVP SGI (React + Express + PostgreSQL) para gestionar propiedades de iglesia, inquilinos, pagos, gastos, documentos, dashboard y usuarios Admin/Operador.
 
-**Architecture:** Monorepo npm workspaces: `apps/api` (Express + Prisma + JWT + uploads locales) y `apps/web` (Vite + React + Tailwind). Postgres vía Docker Compose. Spec: `docs/superpowers/specs/2026-12-02-sgi-propiedades-design.md`.
+**Architecture:** Monorepo npm workspaces: `apps/api` (Express + Prisma + JWT + uploads locales) y `apps/web` (Vite + React + Tailwind). **SQLite** local (`apps/api/prisma/dev.db`). Docker Postgres queda opcional/futuro. Spec: `docs/superpowers/specs/2026-12-02-sgi-propiedades-design.md`.
 
-**Tech Stack:** Node 20+, TypeScript, Express, Prisma, PostgreSQL, Zod, bcrypt, jsonwebtoken, multer, Vite, React 18+, React Router, Tailwind CSS, React Hook Form, lucide-react, framer-motion, vitest/supertest (API).
+**Tech Stack:** Node 20+, TypeScript, Express, Prisma, SQLite, Zod, bcrypt, jsonwebtoken, multer, Vite, React 18+, React Router, Tailwind CSS, React Hook Form, lucide-react, framer-motion, vitest/supertest (API).
 
 ## Global Constraints
 
 - Alcance MVP opción C: sin UI de IPC/recibos/IA; schema puede incluir `adjustmentFrequencyMonths` y `nextAdjustmentDate` en Lease.
-- PostgreSQL + archivos en disco local (`apps/api/uploads`).
+- **SQLite** + archivos en disco local (`apps/api/uploads`). `DATABASE_URL="file:./dev.db"` (relativo a `apps/api/prisma`).
 - Roles: `ADMIN` | `OPERATOR`; ≤3 usuarios.
 - UI: institucional, linda y fluida; tipografía no genérica; sin púrpura/cream-terracota/newspaper defaults.
 - Nombres de variables/funciones en inglés; comentarios solo si hacen falta (en español).
-- No commit/push sin pedir confirmación al usuario Cris.
+- Commits locales OK durante SDD; never push sin pedir a Cris.
 - Windows + PowerShell; npm.
 - Spec de verdad: `docs/superpowers/specs/2026-12-02-sgi-propiedades-design.md`.
+- **Amend Task 1 note:** `docker-compose.yml` puede permanecer como artefacto futuro; el runtime activo es SQLite (no requiere Docker).
 
 ## File map (crear)
 
@@ -72,7 +73,7 @@ apps/web/src/pages/...
 - Create: `package.json`, `docker-compose.yml`, `.env.example`, `.gitignore`, `apps/api/package.json`, `apps/api/tsconfig.json`, `apps/web/package.json` (placeholder mínimo)
 
 **Interfaces:**
-- Produces: workspaces `apps/*`; Postgres en `localhost:5432`; DB `sgi_propiedades`, user/pass `sgi`/`sgi`
+- Produces: workspaces `apps/*`; (histórico) docker-compose opcional; **runtime actual = SQLite** (ver Global Constraints)
 
 - [ ] **Step 1: Root package.json y gitignore**
 
@@ -114,19 +115,18 @@ volumes:
 - [ ] **Step 3: .env.example**
 
 ```
-DATABASE_URL=postgresql://sgi:sgi@localhost:5432/sgi_propiedades?schema=public
+DATABASE_URL="file:./dev.db"
 JWT_SECRET=change-me-in-production
 PORT=4000
 UPLOAD_DIR=uploads
 WEB_ORIGIN=http://localhost:5173
 ```
 
-Copiar a `apps/api/.env` con los mismos valores.
+Copiar a `apps/api/.env` con los mismos valores. (Post-decisión: SQLite; no hace falta `docker compose up`.)
 
-- [ ] **Step 4: Levantar DB**
+- [ ] **Step 4: DB**
 
-Run: `docker compose up -d`  
-Expected: container healthy / postgres listening on 5432
+SQLite se crea al migrar en Task 2. `docker compose` es opcional/futuro.
 
 - [ ] **Step 5: Commit solo si Cris lo pide** — no commitear automáticamente.
 
@@ -155,7 +155,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -218,7 +218,7 @@ model Lease {
   kind                       LeaseKind
   startDate                  DateTime
   endDate                    DateTime?
-  monthlyAmount              Decimal     @default(0) @db.Decimal(12, 2)
+  monthlyAmount              Decimal     @default(0)
   paymentDueDay              Int         @default(10)
   status                     LeaseStatus @default(ACTIVE)
   notes                      String?
@@ -246,8 +246,8 @@ model Payment {
   propertyId    String
   period        String
   paidAt        DateTime
-  baseAmount    Decimal  @db.Decimal(12, 2)
-  penaltyAmount Decimal  @default(0) @db.Decimal(12, 2)
+  baseAmount    Decimal
+  penaltyAmount Decimal  @default(0)
   method        String?
   notes         String?
   createdById   String?
@@ -264,7 +264,7 @@ model Expense {
   propertyId  String
   spentAt     DateTime
   category    String
-  amount      Decimal  @db.Decimal(12, 2)
+  amount      Decimal
   notes       String?
   createdById String?
   createdAt   DateTime @default(now())
@@ -611,7 +611,7 @@ Expected: all PASS
 | Users admin | 9, 14 |
 | Lease IPC stub fields | 2 |
 | UI linda/fluida | 10–15 |
-| Docker Postgres local | 1 |
+| SQLite local | 2 (compose opcional Task 1) |
 | Low-cost path | README Task 15 |
 
 ## Execution handoff
