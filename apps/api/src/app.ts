@@ -4,6 +4,8 @@ import { env } from "./env.js";
 import { authRouter } from "./routes/auth.js";
 import { propertiesRouter } from "./routes/properties.js";
 import { leasesRouter } from "./routes/leases.js";
+import { paymentsRouter } from "./routes/payments.js";
+import { expensesRouter } from "./routes/expenses.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
@@ -13,6 +15,8 @@ export function createApp() {
   app.use("/auth", authRouter);
   app.use("/properties", propertiesRouter);
   app.use("/leases", leasesRouter);
+  app.use("/payments", paymentsRouter);
+  app.use("/expenses", expensesRouter);
   app.use(errorHandler);
   return app;
 }
