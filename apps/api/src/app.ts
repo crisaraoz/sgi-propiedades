@@ -6,6 +6,7 @@ import { propertiesRouter } from "./routes/properties.js";
 import { leasesRouter } from "./routes/leases.js";
 import { paymentsRouter } from "./routes/payments.js";
 import { expensesRouter } from "./routes/expenses.js";
+import { documentsRouter } from "./routes/documents.js";
 import { errorHandler } from "./middleware/error.js";
 
 export function createApp() {
@@ -17,6 +18,7 @@ export function createApp() {
   app.use("/leases", leasesRouter);
   app.use("/payments", paymentsRouter);
   app.use("/expenses", expensesRouter);
+  app.use("/documents", documentsRouter);
   app.use(errorHandler);
   return app;
 }
