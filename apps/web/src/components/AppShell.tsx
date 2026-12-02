@@ -15,6 +15,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { isDemoMode } from "../demo/mode";
 import { useAuth } from "../lib/auth";
 import { SearchBar } from "./SearchBar";
 import { ThemeToggle } from "./ThemeToggle";
@@ -161,6 +162,11 @@ export function AppShell() {
             <SearchBar />
           </div>
           <div className="flex items-center gap-2">
+            {isDemoMode() ? (
+              <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-800 dark:text-amber-200">
+                Demo
+              </span>
+            ) : null}
             <ThemeToggle />
             <button
               type="button"

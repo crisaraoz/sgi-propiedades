@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apiFetch, apiUrl, TOKEN_KEY } from "./api";
+import { apiFetch, TOKEN_KEY } from "./api";
 
 export type AuthUser = {
   id: string;
@@ -76,10 +76,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [token]);
 
   const login = useCallback(async (username: string, password: string) => {
-    const res = await fetch(apiUrl("/auth/login"), {
+    const res = await apiFetch("/auth/login", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
+      redirectOn401: false,
     });
 
     const data = (await res.json().catch(() => ({}))) as {

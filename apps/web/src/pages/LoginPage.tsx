@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { isDemoMode } from "../demo/mode";
 import { useAuth } from "../lib/auth";
 import { useToast } from "../lib/toast";
 
@@ -74,6 +75,12 @@ export function LoginPage() {
           <p className="mt-2 text-sm text-[var(--color-muted)]">
             Iniciá sesión para continuar
           </p>
+          {isDemoMode() ? (
+            <p className="mt-3 rounded-lg border border-[var(--color-accent)]/30 bg-[var(--color-accent-soft)] px-3 py-2 text-xs text-[var(--color-text)]">
+              Modo demo · usuario <strong>admin</strong> / clave{" "}
+              <strong>admin123</strong>
+            </p>
+          ) : null}
         </motion.div>
 
         <motion.form

@@ -39,12 +39,36 @@ npm run dev:web
 - API: `http://localhost:4000`
 - Web: `http://localhost:5173`
 
+## Modo demo (sin API / Vercel)
+
+El front puede correr **100% en el navegador** con datos en `localStorage` (ideal para mostrar al cliente en Vercel).
+
+```bash
+npm run dev:demo          # local
+npm run build:demo        # build estático
+```
+
+Login demo: `admin` / `admin123`
+
+### Deploy en Vercel
+
+1. Importar el repo `sgi-propiedades`
+2. Framework preset: Other
+3. Build Command: `npm run build:demo`
+4. Output Directory: `apps/web/dist`
+5. Environment Variable: `VITE_DEMO_MODE=true`
+6. (Opcional) Root Directory vacío; el `vercel.json` de la raíz ya apunta al web
+
+Los datos viven en el navegador de cada visitante; desde **Respaldo e Índices IPC** se puede exportar/importar JSON o restablecer el seed.
+
 ## Scripts útiles
 
 | Comando | Descripción |
 |---------|-------------|
 | `npm run dev:api` | API con recarga |
 | `npm run dev:web` | Frontend Vite |
+| `npm run dev:demo` | Frontend en modo demo (localStorage) |
+| `npm run build:demo` | Build estático para Vercel |
 | `npm run test -w apps/api` | Tests de API (Vitest) |
 | `npm run build -w apps/web` | Build de producción del frontend |
 

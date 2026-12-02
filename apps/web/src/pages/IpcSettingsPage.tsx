@@ -7,6 +7,8 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { isDemoMode } from "../demo/mode";
+import { resetDemoDb } from "../demo/store";
 import { apiFetch } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { useToastOn } from "../lib/toast";
@@ -215,6 +217,26 @@ export function IpcSettingsPage() {
             </>
           ) : null}
         </div>
+        {isDemoMode() ? (
+          <button
+            type="button"
+            className="text-sm font-medium text-[var(--color-danger)] underline-offset-2 hover:underline"
+            onClick={() => {
+              if (
+                !confirm(
+                  "¿Restablecer los datos de demostración originales? Se perderán los cambios locales.",
+                )
+              ) {
+                return;
+              }
+              resetDemoDb();
+              setOkMsg("Datos de demostración restablecidos");
+              void load();
+            }}
+          >
+            Restablecer datos de demostración originales
+          </button>
+        ) : null}
       </section>
 
       <section className="space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--color-shadow)]">

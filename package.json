@@ -6,6 +6,8 @@
     "dev": "npm run dev --workspaces --if-present",
     "dev:api": "npm run dev -w apps/api",
     "dev:web": "npm run dev -w apps/web",
+    "dev:demo": "npm run dev:demo -w apps/web",
+    "build:demo": "npm run build:demo -w apps/web",
     "test": "npm run test -w apps/api",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down"
